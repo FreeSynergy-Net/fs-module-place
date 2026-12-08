@@ -1,0 +1,34 @@
+[package]
+name = "fs-place"
+description = "FreeSynergy module place: the record of a named place (RFC 8984 Location, AS2 Place), its typed tables over fs-objects v5, the repository and the type description"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[lib]
+name = "fs_place"
+
+[dependencies]
+async-trait = "0.1"
+# The v5 layer: store, ids, envelope (revision, trash), typed log.
+fs-objects = { version = "0.2", registry = "freesynergy", features = ["v5"] }
+# `Location`, `Address`, `GeoPoint`, `ObjectName`, the type description and its catalog file.
+fs-types = { version = "0.1.7", registry = "freesynergy" }
+# The same engine and exact pin as fs-objects (rows are `turso::Value`).
+turso = { version = "=0.8.3", default-features = false }
+# SPDX licence expressions (dcterms:license).
+spdx = "0.13"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+tempfile = "3"
+serde_json = "1"
+# The kit rows of `catalog/commands.json` and the function sets they are held against.
+fs-module = { version = "0.6.3", registry = "freesynergy" }
+fs-interfaces = { version = "0.6.3", registry = "freesynergy" }
+# The pairing check of the texts (en/de, same variables).
+fs-components-mf2 = { version = "0.4", registry = "freesynergy", features = ["compile"] }
