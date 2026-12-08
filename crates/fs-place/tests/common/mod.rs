@@ -7,7 +7,7 @@ use std::sync::atomic::AtomicI64;
 
 use fs_objects::v5::{Clock, Store};
 use fs_place::StorePlaces;
-use fs_types::{PersonArt, PersonRef, Reference};
+use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
 
 pub fn actor() -> PersonRef {
     PersonRef {
@@ -21,9 +21,4 @@ pub async fn open(path: &str, time: &Arc<AtomicI64>) -> StorePlaces {
     let clock = Clock::from_counter(time.clone());
     let store = Store::open(path, clock.now()).await.unwrap();
     StorePlaces::over(store, clock).await.unwrap()
-}
-
-pub async fn memory() -> (StorePlaces, Arc<AtomicI64>) {
-    let time = Arc::new(AtomicI64::new(1_800_000_000_000));
-    (open(":memory:", &time).await, time)
 }

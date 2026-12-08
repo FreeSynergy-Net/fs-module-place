@@ -4,6 +4,7 @@
 
 mod common;
 
+use std::fmt::Write;
 use std::sync::Arc;
 use std::sync::atomic::AtomicI64;
 
@@ -46,7 +47,7 @@ async fn log_of(path: &str) -> String {
             .await
             .unwrap();
         for row in rows {
-            out.push_str(&format!("{row:?}\n"));
+            writeln!(out, "{row:?}").unwrap();
         }
     }
     out
@@ -75,7 +76,7 @@ async fn forgetting_the_history_drops_old_addresses_and_coordinates_of_a_living_
         let places = open(path, &time).await;
         places.forget_history(&actor(), now.id).await.unwrap();
         assert_eq!(places.get(now.id).await.unwrap(), Some(now.clone()));
-        let nobody = ObjectId::parse("urn:uuid:01900000-0000-7000-8000-000000000009").unwrap();
+        let nobody: ObjectId = "01900000-0000-7000-8000-000000000009".parse().unwrap();
         assert_eq!(
             places.forget_history(&actor(), nobody).await,
             Err(PlaceError::NotFound(nobody))

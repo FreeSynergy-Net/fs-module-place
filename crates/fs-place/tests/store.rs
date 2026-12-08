@@ -8,16 +8,21 @@ use std::num::NonZeroU32;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicI64, Ordering};
 
-use common::{actor, memory, open};
+use common::{actor, open};
 
-use fs_objects::v5::{Clock, Store};
+use fs_objects::v5::Store;
 use fs_place::{
     License, PageSize, PlaceError, PlaceName, PlaceRead, PlaceRecord, PlaceWrite, Position,
-    Provenance, Radius, SearchTerm, StorePlaces,
+    Provenance, Radius, SearchTerm,
 };
 use fs_types::{Address, AddressKind, BasicValue, GeoPoint, Link, ObjectName, Revision};
 
 const DAY: i64 = 86_400_000;
+
+async fn memory() -> (StorePlaces, Arc<AtomicI64>) {
+    let time = Arc::new(AtomicI64::new(1_800_000_000_000));
+    (open(":memory:", &time).await, time)
+}
 
 fn named(name: &str) -> PlaceRecord {
     PlaceRecord::new(PlaceName::parse(name).unwrap()).unwrap()
