@@ -209,6 +209,17 @@ impl PlaceWrite for StorePlaces {
         finish(c, done).await
     }
 
+    async fn forget_history(&self, _actor: &PersonRef, id: ObjectId) -> Result<(), PlaceError> {
+        let c = self.store.begin().await.map_err(store_error)?;
+        let done = async {
+            // Only a place of this module, and only a living one.
+            one(&c, id).await?.ok_or(PlaceError::NotFound(id))?;
+            log::purge_log(&c, id).await.map_err(store_error)
+        }
+        .await;
+        finish(c, done).await
+    }
+
     async fn forget_expired(&self, actor: &PersonRef) -> Result<usize, PlaceError> {
         let now = self.clock.now();
         let c = self.store.begin().await.map_err(store_error)?;

@@ -11,9 +11,11 @@ use fs_objects::v5::codec::{
 use fs_types::{Address, AddressKind, BasicValue, GeoPoint, Link, ObjectId, ObjectName, Revision};
 use turso::Value;
 
+use crate::record::full_of;
 use crate::tables::{ADDRESS, RECORD};
 use crate::{
-    License, PlaceError, PlaceName, PlaceRecord, Position, Provenance, Radius, StoredPlace,
+    License, PlaceError, PlaceName, PlaceRecord, Position, Provenance, Radius, StoreFault,
+    StoredPlace,
 };
 
 /// The columns a read selects: revision first, then `place_record` in order up to the licence.
@@ -25,23 +27,12 @@ pub(crate) fn store_error(e: fs_objects::v5::Error) -> PlaceError {
     match e {
         E::NotFound(id) => PlaceError::NotFound(id),
         E::Changed { current } => PlaceError::Changed { current },
-        other => PlaceError::Unavailable(other.to_string()),
+        other => PlaceError::Unavailable(StoreFault::of(&other)),
     }
 }
 
 fn damaged<E>(_: E) -> PlaceError {
-    PlaceError::Unavailable("damaged row: place".to_owned())
-}
-
-/// The `full` text to keep: none when the components alone give the very same address back.
-fn full_of(address: &Address) -> Option<String> {
-    let parts: Vec<(AddressKind, &str)> = address
-        .components()
-        .iter()
-        .map(|(k, v)| (k.clone(), v.as_str()))
-        .collect();
-    let from_parts = Address::new(&parts, address.country_code(), "");
-    (from_parts.ok().as_ref() != Some(address)).then(|| address.display())
+    PlaceError::Unavailable(StoreFault::damaged_row())
 }
 
 /// Write the row of a place and replace its address components (inside the caller's transaction).

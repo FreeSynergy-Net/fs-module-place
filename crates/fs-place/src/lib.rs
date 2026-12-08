@@ -8,6 +8,7 @@
 
 mod bounds;
 mod describe;
+mod fault;
 mod license;
 mod name;
 mod ports;
@@ -21,6 +22,7 @@ mod tables;
 
 pub use bounds::Bounds;
 pub use describe::{LOCATION, LocationType, PROGRAM, type_registry};
+pub use fault::{FaultCode, LocalDetail, StoreFault};
 pub use license::License;
 pub use name::{PlaceName, SearchTerm};
 pub use ports::{PageSize, PlaceError, PlaceRead, PlaceWrite, StoredPlace};

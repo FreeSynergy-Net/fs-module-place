@@ -2,40 +2,22 @@
 //!
 //! Pattern: Scenario test over the real store (file and memory).
 
+mod common;
+
 use std::num::NonZeroU32;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicI64, Ordering};
+
+use common::{actor, memory, open};
 
 use fs_objects::v5::{Clock, Store};
 use fs_place::{
     License, PageSize, PlaceError, PlaceName, PlaceRead, PlaceRecord, PlaceWrite, Position,
     Provenance, Radius, SearchTerm, StorePlaces,
 };
-use fs_types::{
-    Address, AddressKind, BasicValue, GeoPoint, Link, ObjectName, PersonArt, PersonRef, Reference,
-    Revision,
-};
+use fs_types::{Address, AddressKind, BasicValue, GeoPoint, Link, ObjectName, Revision};
 
 const DAY: i64 = 86_400_000;
-
-fn actor() -> PersonRef {
-    PersonRef {
-        id: Reference::parse("urn:uuid:01900000-0000-7000-8000-000000000001").unwrap(),
-        art: PersonArt::Person,
-        abzug: None,
-    }
-}
-
-async fn open(path: &str, time: &Arc<AtomicI64>) -> StorePlaces {
-    let clock = Clock::from_counter(time.clone());
-    let store = Store::open(path, clock.now()).await.unwrap();
-    StorePlaces::over(store, clock).await.unwrap()
-}
-
-async fn memory() -> (StorePlaces, Arc<AtomicI64>) {
-    let time = Arc::new(AtomicI64::new(1_800_000_000_000));
-    (open(":memory:", &time).await, time)
-}
 
 fn named(name: &str) -> PlaceRecord {
     PlaceRecord::new(PlaceName::parse(name).unwrap()).unwrap()

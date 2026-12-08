@@ -8,7 +8,7 @@ use std::num::NonZeroU32;
 use async_trait::async_trait;
 use fs_types::{ObjectId, Page, PageCursor, PersonRef, Revision};
 
-use crate::{PlaceProblem, PlaceRecord, SearchTerm};
+use crate::{PlaceProblem, PlaceRecord, SearchTerm, StoreFault};
 
 /// Pattern: Value Object – a place as the store holds it.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -41,7 +41,7 @@ pub enum PlaceError {
     /// The cursor was not given by this list.
     BadCursor,
     /// The store cannot do it now, or a row does not read back.
-    Unavailable(String),
+    Unavailable(StoreFault),
 }
 
 impl std::fmt::Display for PlaceError {
@@ -51,7 +51,7 @@ impl std::fmt::Display for PlaceError {
             Self::Changed { .. } => f.write_str("changed"),
             Self::Invalid(p) => write!(f, "invalid: {p}"),
             Self::BadCursor => f.write_str("bad-cursor"),
-            Self::Unavailable(why) => write!(f, "unavailable: {why}"),
+            Self::Unavailable(fault) => write!(f, "unavailable: {fault}"),
         }
     }
 }
@@ -112,6 +112,10 @@ pub trait PlaceWrite: Send + Sync {
         id: ObjectId,
         expected: Revision,
     ) -> Result<(), PlaceError>;
+
+    /// Forget what the living place `id` was before: its whole history goes, the place and its revision stay. The
+    /// forgetting itself leaves no entry, so `actor` is not recorded.
+    async fn forget_history(&self, actor: &PersonRef, id: ObjectId) -> Result<(), PlaceError>;
 
     /// The period run: remove for good what has been in the trash long enough, with its history. The number removed.
     async fn forget_expired(&self, actor: &PersonRef) -> Result<usize, PlaceError>;

@@ -3,7 +3,7 @@
 //! Pattern: Decorator by composition – [`PlaceRecord`] extends `fs_types::Location` (RFC 8984 4.2.5) with the radius and the
 //! provenance of a place, and narrows it: a name is required, and a part the module does not hold is refused.
 
-use fs_types::{Address, BasicValue, Location};
+use fs_types::{Address, AddressKind, BasicValue, Location};
 
 use crate::{Bounds, PlaceField, PlaceName, PlaceProblem, Position, Provenance, Radius};
 
@@ -138,7 +138,7 @@ impl PlaceRecord {
             (PlaceField::Name, Some(self.name.as_str().to_owned())),
             (
                 PlaceField::Address,
-                self.location.address().map(BasicValue::canonical),
+                self.location.address().map(address_text),
             ),
             (
                 PlaceField::Coordinates,
@@ -162,4 +162,29 @@ impl PlaceRecord {
             ),
         ]
     }
+}
+
+/// The `full` text to keep: none when the components alone give the very same address back.
+pub(crate) fn full_of(address: &Address) -> Option<String> {
+    let parts: Vec<(AddressKind, &str)> = address
+        .components()
+        .iter()
+        .map(|(k, v)| (k.clone(), v.as_str()))
+        .collect();
+    let from_parts = Address::new(&parts, address.country_code(), "");
+    (from_parts.ok().as_ref() != Some(address)).then(|| address.display())
+}
+
+/// The whole address as one text, so that no change of it is missed: a line per component (kind and value, in order),
+/// one for the country code, and `full` last. Tabs and line ends separate: no component can hold them.
+fn address_text(address: &Address) -> String {
+    let mut out = String::new();
+    for (kind, value) in address.components() {
+        out.extend(["part\t", kind.as_str(), "\t", value, "\n"]);
+    }
+    out.extend(["country\t", address.country_code()]);
+    if let Some(full) = full_of(address) {
+        out.extend(["\nfull\t", &full]);
+    }
+    out
 }
