@@ -8,7 +8,8 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicI64;
 
 use common::{actor, open};
-use fs_objects::v5::{Clock, Domain, Store};
+use fs_objects::v5::spec::{Col, Logical, Table};
+use fs_objects::v5::{Clock, Domain, Step, Store};
 use fs_place::{
     DOMAIN, FaultCode, PlaceError, PlaceName, PlaceRead, PlaceRecord, PlaceWrite, StoreFault,
     StorePlaces,
@@ -26,10 +27,17 @@ fn fault(error: PlaceError) -> StoreFault {
     fault
 }
 
+const OTHER: &[Table] = &[Table {
+    name: "other_thing",
+    cols: &[Col::req("id", Logical::Text)],
+    constraints: &["PRIMARY KEY (id)"],
+    indexes: &[],
+}];
+
 #[tokio::test]
 async fn the_store_of_another_program_is_foreign() {
     let store = Store::open(":memory:", 1).await.unwrap();
-    let other = Domain::new("other", "another program", &[], &[]);
+    let other = Domain::new("other", "another program", OTHER, &[Step::Create(OTHER)]);
     store.register_domain(&other, 1).await.unwrap();
     let clock = Clock::from_counter(Arc::new(AtomicI64::new(2)));
     let refused = StorePlaces::over(store, clock).await.err().unwrap();
