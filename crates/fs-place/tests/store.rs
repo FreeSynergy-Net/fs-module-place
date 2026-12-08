@@ -13,7 +13,7 @@ use common::{actor, open};
 use fs_objects::v5::Store;
 use fs_place::{
     License, PageSize, PlaceError, PlaceName, PlaceRead, PlaceRecord, PlaceWrite, Position,
-    Provenance, Radius, SearchTerm,
+    Provenance, Radius, SearchTerm, StorePlaces,
 };
 use fs_types::{Address, AddressKind, BasicValue, GeoPoint, Link, ObjectName, Revision};
 
