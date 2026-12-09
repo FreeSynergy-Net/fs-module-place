@@ -1,0 +1,262 @@
+{
+  "module": "place",
+  "version": "0.1.0",
+  "contract": "place",
+  "contract_version": "0.1.0",
+  "scope": "own-contract",
+  "form_source_level": 2,
+  "provides": [
+    "places"
+  ],
+  "requires": [],
+  "kinds": [
+    {
+      "kind": "place",
+      "sets": [
+        {
+          "set": "records",
+          "version": 1
+        }
+      ],
+      "names": "name",
+      "object": "Location"
+    }
+  ],
+  "commands": [
+    {
+      "capability": "place.create",
+      "call": "FormSource.invoke",
+      "label": "place.cmd.create",
+      "access": "write",
+      "object": "Location",
+      "params": [
+        {
+          "path": "name",
+          "type": "text",
+          "label": "place.name",
+          "hint": "place.hint.name",
+          "order": 1,
+          "required": true
+        },
+        {
+          "path": "address",
+          "type": "multiline",
+          "label": "place.address",
+          "hint": "place.hint.address",
+          "order": 2
+        },
+        {
+          "path": "coordinates",
+          "type": "text",
+          "label": "place.coordinates",
+          "hint": "place.hint.coordinates",
+          "order": 3
+        },
+        {
+          "path": "radius",
+          "type": "number",
+          "label": "place.radius",
+          "hint": "place.hint.radius",
+          "order": 4,
+          "min": 0
+        }
+      ],
+      "help": {
+        "topic": "place-create",
+        "text": {
+          "en": "Keep a new place: a name, and optionally a postal address, coordinates as a geo: URI (geo:50.1109,8.6821) and a radius in whole metres (only with coordinates). The answer is the id of the new place.",
+          "de": "Legt einen neuen Ort an: ein Name, dazu wahlweise eine Postanschrift, Koordinaten als geo:-Adresse (geo:50.1109,8.6821) und ein Umkreis in ganzen Metern (nur mit Koordinaten). Die Antwort ist die Id des neuen Ortes."
+        }
+      }
+    },
+    {
+      "capability": "place.update",
+      "call": "FormSource.invoke",
+      "label": "place.cmd.update",
+      "access": "write",
+      "object": "Location",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "place.param.id",
+          "hint": "place.hint.id",
+          "order": 1
+        },
+        {
+          "path": "name",
+          "type": "text",
+          "label": "place.name",
+          "hint": "place.hint.update-name",
+          "order": 2
+        },
+        {
+          "path": "address",
+          "type": "multiline",
+          "label": "place.address",
+          "hint": "place.hint.update-address",
+          "order": 3
+        },
+        {
+          "path": "coordinates",
+          "type": "text",
+          "label": "place.coordinates",
+          "hint": "place.hint.update-coordinates",
+          "order": 4
+        },
+        {
+          "path": "radius",
+          "type": "number",
+          "label": "place.radius",
+          "hint": "place.hint.update-radius",
+          "order": 5,
+          "min": 0
+        }
+      ],
+      "help": {
+        "topic": "place-update",
+        "text": {
+          "en": "Change a place: the fields that are given are set, the others stay. An empty address, coordinates or radius removes it; a name cannot be empty.",
+          "de": "Ändert einen Ort: die genannten Felder werden gesetzt, die anderen bleiben. Eine leere Anschrift, leere Koordinaten oder ein leerer Umkreis entfernen den Wert; ein Name darf nicht leer sein."
+        }
+      }
+    },
+    {
+      "capability": "place.delete",
+      "call": "FormSource.invoke",
+      "label": "place.cmd.delete",
+      "access": "delete",
+      "object": "Location",
+      "question": "place.ask.delete",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "place.param.id",
+          "hint": "place.hint.id",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "place-delete",
+        "text": {
+          "en": "Delete a place (it goes into the trash). It cannot be taken back from here yet, so you are asked every time.",
+          "de": "Löscht einen Ort (er kommt in den Papierkorb). Von hier aus lässt er sich noch nicht zurückholen, du wirst deshalb jedes Mal gefragt."
+        }
+      }
+    },
+    {
+      "capability": "place.get",
+      "call": "FormSource.invoke",
+      "label": "place.cmd.get",
+      "access": "read",
+      "reads": "get",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "place.param.id",
+          "hint": "place.hint.id",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "place-get",
+        "text": {
+          "en": "Look up one place by its id.",
+          "de": "Sucht einen Ort über seine Id."
+        }
+      }
+    },
+    {
+      "capability": "place.list",
+      "call": "FormSource.invoke",
+      "label": "place.cmd.list",
+      "access": "read",
+      "reads": "list",
+      "params": [
+        {
+          "path": "cursor",
+          "type": "text",
+          "label": "place.param.cursor",
+          "hint": "place.hint.cursor",
+          "order": 1
+        },
+        {
+          "path": "limit",
+          "type": "number",
+          "label": "place.param.limit",
+          "hint": "place.hint.limit",
+          "order": 2,
+          "min": 1,
+          "max": 500
+        }
+      ],
+      "help": {
+        "topic": "place-list",
+        "text": {
+          "en": "List your places by name, one page at a time.",
+          "de": "Listet deine Orte nach Namen auf, seitenweise."
+        }
+      }
+    },
+    {
+      "capability": "place.search",
+      "call": "FormSource.invoke",
+      "label": "place.cmd.search",
+      "access": "read",
+      "reads": "search",
+      "params": [
+        {
+          "path": "text",
+          "type": "text",
+          "label": "place.param.text",
+          "hint": "place.hint.text",
+          "order": 1,
+          "required": true
+        },
+        {
+          "path": "cursor",
+          "type": "text",
+          "label": "place.param.cursor",
+          "hint": "place.hint.cursor",
+          "order": 2
+        },
+        {
+          "path": "limit",
+          "type": "number",
+          "label": "place.param.limit",
+          "hint": "place.hint.limit",
+          "order": 3,
+          "min": 1,
+          "max": 500
+        }
+      ],
+      "help": {
+        "topic": "place-search",
+        "text": {
+          "en": "Search your places by a part of their name; capital letters do not matter.",
+          "de": "Sucht deine Orte nach einem Teil des Namens; Groß- und Kleinschreibung ist egal."
+        }
+      }
+    }
+  ]
+}
