@@ -11,3 +11,7 @@ Open items for this repo. Done = tick the line in the same commit that does the 
 - [ ] 21.12. Places object for Windows · New crate fs-places reads the system side from fs-trusted-path; layout words as one data table; slice 2 is known_folder(id); the real Windows install smoke check is blocked by the WARP device-removed finding
 - [ ] 21.12. Reverse geocoding from point to region · needs boundary data; card
 - [ ] 21.12. Ways from a start to an end · Mentions get a relative-to field for start and end; the map shows the way with two pins
+- [ ] 31.12. `place.within` (the maps lane, from the triage of the old fs-maps): a query by a box with antimeridian handling, the bounding box of lines and polygons, paged, invalid areas refused; the 8 rows of the old `places/within` tests carry over. Replaces the card "Place search within an area" above (same work).
+- [ ] 31.12. Change feed of places: carried as host rows of the generic live read for the kind place (5 old rows), no feed code in this module.
+- [ ] 31.12. GeoJSON Feature adapter (RFC 7946: context IRI, attribution, id is content; 4 old rows) as a format package behind the format trait, not in this module.
+- [ ] 31.12. Frozen class sheet+natives: only the conversion, fixes, kit rows and docs land here; the cards above are the conversion of the old fs-maps places part.
