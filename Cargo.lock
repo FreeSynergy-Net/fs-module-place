@@ -677,7 +677,7 @@ dependencies = [
 [[package]]
 name = "fs-components-mf2"
 version = "0.4.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 checksum = "a87139d2bd4fad25625f942dea1216e1101d7c9ef5b9b4379f69677b710e4d83"
 dependencies = [
  "fs-components-words",
@@ -693,13 +693,13 @@ dependencies = [
 [[package]]
 name = "fs-components-words"
 version = "0.4.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 checksum = "c909c7b143cc35ee4b0ea06e97e8ad8adc646566f77bd29aa78713f7b7ad3986"
 
 [[package]]
 name = "fs-interfaces"
 version = "0.6.3"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 checksum = "9f8556a412c4e1f51b8962bdba385b37ca4827cd8cd2e8e0e8a05a04f2b94614"
 dependencies = [
  "capnp",
@@ -713,7 +713,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-decision"
 version = "0.6.3"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 checksum = "efa68448a8ccc83a9ff5079b4db27a61866a9b5664c13b8fbac180d316edebd1"
 dependencies = [
  "fs-kernel-registry",
@@ -723,7 +723,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-formats"
 version = "0.6.3"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 checksum = "cc1452dca279e18a87330768f842ba6d2b17de5250e74c6f241053b5d4373c1d"
 dependencies = [
  "fs-kernel-registry",
@@ -732,13 +732,13 @@ dependencies = [
 [[package]]
 name = "fs-kernel-registry"
 version = "0.6.3"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 checksum = "6e88e8318791ed3eb3cd814422318f1861f53be085e435c81c5be91aa07b9546"
 
 [[package]]
 name = "fs-module"
 version = "0.6.3"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 checksum = "7187da34d07f3bf3d50deb0736200582185516e9bf48c072e4e957be45a7170f"
 dependencies = [
  "fs-interfaces",
@@ -749,7 +749,7 @@ dependencies = [
 [[package]]
 name = "fs-object-model"
 version = "0.2.1"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 checksum = "bbfce42be7a0d1d28d4d1ef7bfa9e625ad211fd6610acd029d9bf0f30aae8ac0"
 dependencies = [
  "chrono",
@@ -760,7 +760,7 @@ dependencies = [
 [[package]]
 name = "fs-objects"
 version = "0.2.1"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 checksum = "a34b3a34b9d72a5a8f18c77764bcff383331b67bc650b81b8231dad3b3fcd770"
 dependencies = [
  "async-trait",
@@ -801,7 +801,7 @@ dependencies = [
 [[package]]
 name = "fs-types"
 version = "0.1.7"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 checksum = "223d6ec66a06af0c93531b67c5c6f93650c162d2ac0fe11e4042a9921ccf176f"
 dependencies = [
  "capnp",

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The registry of our crates is read from the sparse index of the Repository: the address in `.cargo/config.toml` and the source lines of `Cargo.lock` are switched with the tool (`fs-ci pin-deps --registry`); no package or version changes. (AI-assisted by Claude Sonnet 5.5)
+
 ## 0.1.0 (not released)
 
 - `fs-place`: the record `PlaceRecord` over `fs_types::Location`, the typed tables `place_record` and `place_address`
